@@ -112,6 +112,7 @@ summary h3{margin:0!important}
 .pt-l small{font-weight:400;color:var(--mute);font-size:13px;margin-left:6px}
 .pt-t{font-size:24px;font-weight:700;line-height:1.2}
 .pt+.wx-meta{margin-top:8px}
+.obs{margin-top:8px;border-radius:10px;padding:10px 12px;background:var(--bg);border-left:4px solid var(--shu)}
 .fuji{margin-top:14px;border-radius:10px;padding:10px 12px;background:var(--bg)}
 .fuji-bar{height:10px;border-radius:5px;background:var(--line);overflow:hidden;margin:6px 0}
 .fuji-bar i{display:block;height:100%;border-radius:5px}
@@ -191,8 +192,8 @@ footer{text-align:center;color:var(--mute);font-size:13px;padding:20px 16px calc
   <details class="box">
     <summary><h3>旅途小提醒</h3><span class="cnt">5 則</span></summary>
     <ul class="tips">
-      <li>12 月富士五湖一帶清晨常在 0°C 上下，纜車山頂與湖畔風大，帽子、手套、圍巾必備。</li>
-      <li>富士山清晨與上午最容易看清楚，午後常起雲；可看 Day 2、Day 3 天氣欄裡的「富士山能見度」預估。</li>
+      <li>河口湖 12 月平年值：平均最高 8.5°C、最低 -2.9°C（日本氣象廳 1991–2020），清晨常低於 0°C；纜車山頂與湖畔風大，帽子、手套、圍巾必備。</li>
+      <li>富士山清晨與上午最容易看清楚，午後常起雲；可看 Day 2、Day 3 天氣欄裡的「富士山能見度」上午／下午估算。</li>
       <li>纜車、西湖根場、Outlet 的冬季營業時間可能調整，出發前一天再確認一次。</li>
       <li>Day 4 早上兩國到成田約 1 小時 10 分，11:20 一定要出發，CX451 從第二航廈起飛。</li>
       <li>包車司機聯絡方式、餐廳訂位截圖先存在手機裡，山區訊號偶爾不穩。</li>
@@ -214,7 +215,7 @@ footer{text-align:center;color:var(--mute);font-size:13px;padding:20px 16px calc
 {
 const LOC={
   narita:{n:'成田機場',lat:35.772,lon:140.393},
-  tokyo:{n:'東京（兩國）',lat:35.696,lon:139.793},
+  tokyo:{n:'東京',lat:35.696,lon:139.793},
   kawa:{n:'河口湖',lat:35.517,lon:138.752},
   gote:{n:'御殿場',lat:35.307,lon:138.966}
 };
@@ -235,14 +236,14 @@ const DAYS=[
    ['08:00','','退房、包車出發','車程約 2 小時','','tokyo'],
    ['10:00','11:20','新倉山淺間公園','五重塔＋富士山經典構圖，階梯約 400 階',q('新倉山浅間公園'),'kawa',1],
    ['11:20','','出發午餐','車程約 10 分鐘','','kawa'],
-   ['11:30','12:50','午餐：GYUKATSU YOSAKURA 富士山店','',q('牛かつ 夜桜 富士山'),'kawa',1,'已訂位'],
+   ['11:30','12:50','午餐：GYUKATSU YOSAKURA 富士山店','',q('牛カツ世桜 富士山店'),'kawa',1,'已訂位'],
    ['12:50','','出發前往根場','車程約 35–40 分鐘','','kawa'],
    ['13:30','15:00','西湖いやしの里根場','茅草屋聚落 · 門票 500 日圓 · 12 月營業 9:30–16:30（最後入場 16:00）',q('西湖いやしの里根場'),'kawa',1],
    ['15:00','','出發前往大石公園','車程約 20–25 分鐘','','kawa'],
    ['15:25','16:30','大石公園','看湖面富士山、日落 · 12/25 日落約 16:37，16:30 離開會比日落早一點',q('大石公園 河口湖'),'kawa',1],
    ['16:30','','出發回住宿','車程約 20 分鐘','','kawa'],
    ['17:00','','check-in Haostay 河口美術館','包車結束',q('Haostay 河口美術館'),'kawa'],
-   ['17:30','','晚餐：ほうとう不動 河口湖北本店','步行 5 分鐘',q('ほうとう不動 河口湖北本店'),'kawa',1]
+   ['17:30','','晚餐：ほうとう不動 河口湖北本店','步行 5 分鐘 · 各網站寫 19:00 或 20:00 打烊，麵售完會提早關，建議準時到並備現金',q('ほうとう不動 河口湖北本店'),'kawa',1]
  ]},
  {id:'day3',c:'var(--d3)',date:'2026-12-26',wk:'六',title:'纜車 → Outlet → 東京鐵塔',wx:[['kawa','d'],['gote','d'],['tokyo','n']],stay:'Petit Grande Miyabi',
   items:[
@@ -250,7 +251,7 @@ const DAYS=[
    ['07:50','','退房、行李上車','包車開始','','kawa'],
    ['07:55','','出發前往纜車','車程約 20 分鐘','','kawa'],
    ['08:15','','抵達富士山纜車湖畔站','',q('富士山パノラマロープウェイ'),'kawa'],
-   ['08:30','09:40','搭纜車、山頂展望台','冬季首班時間各資料寫法不一（8:30 或 9:00），前一天請向包車司機或官網確認',q('富士山パノラマロープウェイ 富士見台駅'),'kawa',1],
+   ['08:30','09:40','搭纜車、山頂展望台','官網 12/23 當日顯示 8:30 首班，但時間隨季節變動，12/26 早上請再看<a href="https://www.mtfujiropeway.jp/" target="_blank" rel="noopener">官網</a> · 來回大人 1,200 日圓 · 結冰、強風可能延後開始或停駛；絕景鞦韆平常 9:30 才開放',q('富士山パノラマロープウェイ 富士見台駅'),'kawa',1],
    ['09:50','','出發前往 Outlet','車程約 50–55 分鐘','','kawa'],
    ['10:45','14:25','御殿場 Premium Outlets','自由午餐',q('御殿場プレミアム・アウトレット'),'gote',1],
    ['14:25','','集合','','', 'gote'],
@@ -279,6 +280,9 @@ const ICON={
  rain:'<svg viewBox="0 0 32 32"><path d="M8 19h16a5 5 0 0 0 0-10 7 7 0 0 0-13 2 4 4 0 0 0-3 8z" fill="#a8b2c8"/><g stroke="#3d7fd9" stroke-width="2.4" stroke-linecap="round"><path d="M11 23l-1 4M17 23l-1 4M23 23l-1 4"/></g></svg>',
  snow:'<svg viewBox="0 0 32 32"><path d="M8 19h16a5 5 0 0 0 0-10 7 7 0 0 0-13 2 4 4 0 0 0-3 8z" fill="#a8b2c8"/><g fill="#7fb4f0"><circle cx="11" cy="25" r="2"/><circle cx="17" cy="27" r="2"/><circle cx="23" cy="25" r="2"/></g></svg>'
 };
+ICON.moon='<svg viewBox="0 0 32 32"><path d="M21 4a12 12 0 1 0 7 17A10 10 0 0 1 21 4z" fill="#e3b94f"/></svg>';
+ICON.mpart='<svg viewBox="0 0 32 32"><path d="M15 3a8 8 0 1 0 6 12A8 8 0 0 1 15 3z" fill="#e3b94f"/><path d="M10 27h14a5 5 0 0 0 0-10 7 7 0 0 0-13 2 4 4 0 0 0-1 8z" fill="#c9d1e3"/></svg>';
+const nightIc=(ic,h)=>h>=17||h<6?({sun:'moon',part:'mpart'}[ic]||ic):ic;
 const PIN='<svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z" fill="currentColor"/></svg>';
 const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 
@@ -356,18 +360,20 @@ show(startHash>=0?startHash:today>=0?today:0,false);
 addEventListener('hashchange',()=>{const i=DAYS.findIndex(d=>'#'+d.id===location.hash);if(i>=0)show(i,false)});
 
 // weather: JMA official first, Open-Meteo model only where JMA has nothing
-let WX=null,J={},OBS=null;
+let WX=null,J={},OBS=null,PT={};
 function idx(l,key){return WX?WX[LK.indexOf(l)].hourly.time.indexOf(key):-1}
 const JCFG={
   tokyo:{f:'130000',sa:'東京地方',st:'東京',wa:'東京地方',wt:'東京',obs:'44132'},
   kawa:{f:'190000',sa:'東部・富士五湖',st:'河口湖',wa:'山梨県',wt:'甲府',obs:'49251'},
   gote:{f:'220000',sa:'東部',st:'',wa:'静岡県',wt:'',obs:'50136'}
 };
-const JT={100:'晴',101:'晴時多雲',102:'晴，短暫雨',103:'晴，時有雨',104:'晴，短暫雪',105:'晴，時有雪',110:'晴轉多雲',111:'晴轉陰',112:'晴轉短暫雨',113:'晴轉時有雨',114:'晴轉雨',115:'晴轉短暫雪',116:'晴轉時有雪',117:'晴轉雪',
- 200:'陰',201:'陰時晴',202:'陰，短暫雨',203:'陰，時有雨',204:'陰，短暫雪',205:'陰，時有雪',206:'陰，短暫雨或雪',207:'陰，時有雨或雪',209:'霧',210:'陰轉時晴',211:'陰轉晴',212:'陰轉短暫雨',213:'陰轉時有雨',214:'陰轉雨',215:'陰轉短暫雪',216:'陰轉時有雪',217:'陰轉雪',
- 300:'雨',301:'雨時晴',302:'雨時停',303:'雨時有雪',311:'雨轉晴',313:'雨轉陰',400:'雪',401:'雪時晴',402:'雪時停',403:'雪時有雨',411:'雪轉晴',413:'雪轉陰'};
+const JT={100:'晴',101:'晴時多雲',102:'晴，短暫雨',103:'晴，時有雨',104:'晴，短暫雪',105:'晴，時有雪',106:'晴，短暫雨或雪',107:'晴，時有雨或雪',108:'晴，短暫雨或雷雨',110:'晴轉時陰',111:'晴轉陰',112:'晴轉短暫雨',113:'晴轉時有雨',114:'晴轉雨',115:'晴轉短暫雪',116:'晴轉時有雪',117:'晴轉雪',118:'晴轉雨或雪',119:'晴轉雨或雷雨',120:'晴，早晚短暫雨',121:'晴，早晨短暫雨',122:'晴，傍晚短暫雨',123:'晴，山區雷雨',124:'晴，山區雪',125:'晴，午後雷雨',126:'晴，中午起雨',127:'晴，傍晚起雨',128:'晴，夜間雨',130:'晨霧轉晴',131:'晴，清晨有霧',132:'晴，早晚多雲',140:'晴，時有雷雨',160:'晴，短暫雪或雨',170:'晴，時有雪或雨',181:'晴轉雪或雨',
+ 200:'陰',201:'陰時晴',202:'陰，短暫雨',203:'陰，時有雨',204:'陰，短暫雪',205:'陰，時有雪',206:'陰，短暫雨或雪',207:'陰，時有雨或雪',208:'陰，短暫雨或雷雨',209:'霧',210:'陰轉時晴',211:'陰轉晴',212:'陰轉短暫雨',213:'陰轉時有雨',214:'陰轉雨',215:'陰轉短暫雪',216:'陰轉時有雪',217:'陰轉雪',218:'陰轉雨或雪',219:'陰轉雨或雷雨',220:'陰，早晚短暫雨',221:'陰，早晨短暫雨',222:'陰，傍晚短暫雨',223:'陰，白天時晴',224:'陰，中午起雨',225:'陰，傍晚起雨',226:'陰，夜間雨',228:'陰，中午起雪',229:'陰，傍晚起雪',230:'陰，夜間雪',231:'陰，海岸有霧',240:'陰，時有雷雨',250:'陰，時有雪伴雷',260:'陰，短暫雪或雨',270:'陰，時有雪或雨',281:'陰轉雪或雨',
+ 300:'雨',301:'雨時晴',302:'雨時停',303:'雨時有雪',304:'雨或雪',306:'大雨',308:'暴風雨',309:'雨，短暫雪',311:'雨轉晴',313:'雨轉陰',314:'雨轉時有雪',315:'雨轉雪',316:'雨或雪轉晴',317:'雨或雪轉陰',320:'晨雨轉晴',321:'晨雨轉陰',322:'雨，早晚短暫雪',323:'雨，中午起晴',324:'雨，傍晚起晴',325:'雨，夜間晴',326:'雨，傍晚起雪',327:'雨，夜間雪',328:'雨，一時強降雨',329:'雨，短暫雨夾雪',340:'雪或雨',350:'雷雨',361:'雪或雨轉晴',371:'雪或雨轉陰',
+ 400:'雪',401:'雪時晴',402:'雪時停',403:'雪時有雨',405:'大雪',406:'風雪強',407:'暴風雪',409:'雪，短暫雨',411:'雪轉晴',413:'雪轉陰',414:'雪轉雨',420:'晨雪轉晴',421:'晨雪轉陰',422:'雪，中午起雨',423:'雪，傍晚起雨',425:'雪，一時強降雪',426:'雪轉雨夾雪',427:'雪，短暫雨夾雪',450:'雪伴雷'};
 const jText=c=>JT[c]||['','晴','陰','雨','雪'][String(c)[0]]||'—';
-const jIcon=c=>[100].includes(+c)?'sun':[101,110,111,201,210,211].includes(+c)?'part':({1:'part',2:'cloud',3:'rain',4:'snow'})[String(c)[0]]||'cloud';
+// icon follows the text, so a day with rain or snow never shows as plain cloud
+const jIcon=c=>{const t=jText(c);return /雨/.test(t)?'rain':/雪/.test(t)?'snow':/霧/.test(t)?'fog':t==='晴'?'sun':/晴/.test(t)?'part':'cloud'};
 const dkey=t=>t.slice(0,10);
 const addDay=(d,n)=>{const x=new Date(Date.parse(d)+n*864e5);return x.toISOString().slice(0,10)};
 const md=d=>`${+d.slice(5,7)}/${+d.slice(8,10)}`;
@@ -376,15 +382,21 @@ function parseJMA(data,c){
   const out={},get=d=>out[d]||(out[d]={});
   const [short,week]=data,find=(ts,n)=>ts.areas.find(a=>a.area.name===n);
   const w0=find(short.timeSeries[0],c.sa);
-  if(w0)short.timeSeries[0].timeDefines.forEach((t,i)=>get(dkey(t)).code=w0.weatherCodes[i]);
+  if(w0)short.timeSeries[0].timeDefines.forEach((t,i)=>{const o=get(dkey(t));o.code=w0.weatherCodes[i];o.txt=(w0.weathers?.[i]||'').replace(/\s+/g,' ')});
+  const rd=dkey(short.reportDatetime);
   const p0=find(short.timeSeries[1],c.sa);
-  if(p0)short.timeSeries[1].timeDefines.forEach((t,i)=>{const v=+p0.pops[i],o=get(dkey(t));if(p0.pops[i]!=='')o.pop=Math.max(o.pop??0,v)});
+  if(p0)short.timeSeries[1].timeDefines.forEach((t,i)=>{if(p0.pops[i]==='')return;const v=+p0.pops[i],h=+t.slice(11,13),d=dkey(t);
+    // 6-hour slots: 06/12 = daytime; 18 and next day's 00 = that night
+    const o=get(h===0?addDay(d,-1):d),k=h===6||h===12?'popD':'popN';o[k]=Math.max(o[k]??0,v)});
   const t0=c.st&&find(short.timeSeries[2],c.st);
-  if(t0)short.timeSeries[2].timeDefines.forEach((t,i)=>{if(t0.temps[i]==='')return;const o=get(dkey(t));o[t.slice(11,13)==='00'?'min':'max']=+t0.temps[i];o.tsrc=c.st});
+  if(t0)short.timeSeries[2].timeDefines.forEach((t,i)=>{if(t0.temps[i]==='')return;const o=get(dkey(t)),isMin=t.slice(11,13)==='00';
+    // on the day of issue JMA fills the 00:00 slot with the daytime high, not a low
+    if(isMin&&dkey(t)===rd)return;o[isMin?'min':'max']=+t0.temps[i]});
   const w1=find(week.timeSeries[0],c.wa);
-  if(w1)week.timeSeries[0].timeDefines.forEach((t,i)=>{const o=get(dkey(t));o.code??=w1.weatherCodes[i];if(w1.pops[i]!=='')o.pop??=+w1.pops[i];if(w1.reliabilities[i])o.rel=w1.reliabilities[i]});
+  if(w1)week.timeSeries[0].timeDefines.forEach((t,i)=>{const o=get(dkey(t));o.code??=w1.weatherCodes[i];if(w1.pops[i]!=='')o.popW=+w1.pops[i];if(w1.reliabilities[i])o.rel=w1.reliabilities[i]});
   const t1=c.wt&&c.wt===c.st&&find(week.timeSeries[1],c.wt);
-  if(t1)week.timeSeries[1].timeDefines.forEach((t,i)=>{const o=get(dkey(t));if(t1.tempsMax[i]!==''&&o.max==null)o.max=+t1.tempsMax[i];if(t1.tempsMin[i]!==''&&o.min==null)o.min=+t1.tempsMin[i];o.tsrc??=c.wt});
+  if(t1)week.timeSeries[1].timeDefines.forEach((t,i)=>{const o=get(dkey(t));if(t1.tempsMax[i]!==''&&o.max==null)o.max=+t1.tempsMax[i];if(t1.tempsMin[i]!==''&&o.min==null)o.min=+t1.tempsMin[i]});
+  out.issued=short.reportDatetime;
   return out;
 }
 
@@ -402,12 +414,12 @@ function row(icon,lbl,span,temp,meta){
 }
 
 function renderWx(){
-  const now=new Intl.DateTimeFormat('zh-TW',{hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(new Date());
+  const now=new Intl.DateTimeFormat('zh-TW',{timeZone:'Asia/Tokyo',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(new Date());
   if(OBS){
-    document.getElementById('cur').innerHTML=['kawa','tokyo'].map(l=>{
+    document.getElementById('cur').innerHTML=['kawa','gote','tokyo'].map(l=>{
       const o=OBS.data[JCFG[l].obs];
-      if(!o||!o.temp)return '';
-      return `<div class="cur"><div>${LOC[l].n}<br><b>${o.temp[0].toFixed(1)}°</b> 濕度 ${o.humidity?o.humidity[0]+'%':'—'}</div></div>`;
+      if(o?.temp?.[0]==null)return `<div class="cur"><div>${LOC[l].n}<br>實測暫缺</div></div>`;
+      return `<div class="cur"><div>${LOC[l].n}<br><b>${o.temp[0].toFixed(1)}°</b> 濕度 ${o.humidity?.[0]!=null?o.humidity[0]+'%':'—'}</div></div>`;
     }).join('')+`<div class="now-s" style="width:100%">日本氣象廳測站實測 · ${OBS.time.slice(11,16)}（日本時間）</div>`;
   }else if(WX){
     document.getElementById('cur').innerHTML=['kawa','tokyo'].map(l=>{
@@ -422,36 +434,35 @@ function renderWx(){
     const dayM=modelPart(l,[...Array(12)].map((_,k)=>`${D}T${hh(k+6)}`));
     const nightM=modelPart(l,[...[18,19,20,21,22,23].map(h=>`${D}T${hh(h)}`),...[0,1,2,3,4,5].map(h=>`${N}T${hh(h)}`)]);
     let html=`<div class="wx-loc">${LOC[l].n}</div>`;
+    const ob=PT[l];
+    if(ob&&ob.date===D&&D===jpNow().date)html+=`<div class="obs"><div class="pt-l">現在實測<small>${ob.time}（日本時間）</small></div><div class="pt-t">${ob.temp.toFixed(1)}°</div><div class="wx-meta">${ob.min!=null&&ob.max!=null?`今天到目前：最低 ${ob.min.toFixed(1)}° · 最高 ${ob.max.toFixed(1)}°<br>`:''}<span class="tg j">日本氣象廳測站實測</span></div></div>`;
     if(p.includes('d')){
       if(jd?.code){
         const exact=jd.max!=null;
         const temp=exact?`最高 ${jd.max}°${jd.min!=null?` <span>· 清晨最低 ${jd.min}°</span>`:''}`:dayM?`${dayM.lo}° ～ ${dayM.hi}°`:'—';
         html+=row(jIcon(jd.code),'白天','06–18 時',temp,
-          `${jText(jd.code)}${jd.pop!=null?` · 降雨 ${jd.pop}%`:''}${jd.rel?` · 可信度 ${jd.rel}`:''}<br>${exact?TAG.j:`天氣 ${TAG.j} 氣溫 ${TAG.m}`}`);
+          `整日 ${jText(jd.code)}${jd.popD!=null?` · 白天降雨 ${jd.popD}%`:jd.popW!=null?` · 整日降雨 ${jd.popW}%`:''}${jd.rel?` · 可信度 ${jd.rel}（A 最高）`:''}${jd.txt?`<br>原文：${esc(jd.txt)}`:''}<br>${exact?TAG.j:`天氣 ${TAG.j} 氣溫 ${TAG.m}`}`);
       }else if(dayM){
         html+=row(WMO(dayM.code)[1],'白天','06–18 時',`${dayM.lo}° ～ ${dayM.hi}°`,`${WMO(dayM.code)[0]} · 體感最低 ${dayM.feel}° · 降雨 ${dayM.pop}%<br>${TAG.m}`);
       }
     }
     if(p.includes('n')){
       if(jn?.min!=null){
-        html+=row(nightM?WMO(nightM.code)[1]:'cloud','晚上','18 時–隔天 06 時',`最低 ${jn.min}° <span>· 隔天清晨</span>`,
-          `${nightM?`體感最低約 ${nightM.feel}°（模型）<br>`:''}${TAG.j}`);
+        html+=row(nightM?nightIc(WMO(nightM.code)[1],20):'cloud','晚上','18 時–隔天 06 時',`最低 ${jn.min}° <span>· 隔天清晨</span>`,
+          `${jd?.popN!=null?`晚上降雨 ${jd.popN}% · `:''}${nightM?`體感最低約 ${nightM.feel}°（模型）<br>`:''}${TAG.j}`);
       }else if(nightM){
-        html+=row(WMO(nightM.code)[1],'晚上','18 時–隔天 06 時',`${nightM.lo}° ～ ${nightM.hi}°`,`${WMO(nightM.code)[0]} · 體感最低 ${nightM.feel}° · 降雨 ${nightM.pop}%<br>${TAG.m}`);
+        html+=row(nightIc(WMO(nightM.code)[1],20),'晚上','18 時–隔天 06 時',`${nightM.lo}° ～ ${nightM.hi}°`,`${WMO(nightM.code)[0]} · 體感最低 ${nightM.feel}° · 降雨 ${nightM.pop}%<br>${TAG.m}`);
       }
     }
-    if(!jd?.code||(p.includes('d')&&jd.max==null)||(p.includes('n')&&jn?.min==null)){
-      const from=addDay(D,-7);
-      html+=`<div class="wx-meta">${JCFG[l].wt&&JCFG[l].wt===JCFG[l].st
-        ?(jd?.code?'':`氣象廳官方預報只發布 7 天內，約 ${md(from)} 起會自動換成官方數字。`)
-        :JCFG[l].st?`氣象廳的${LOC[l].n}氣溫預報只發布到隔天，更早的日子氣溫用模型估算；天氣與降雨機率約 ${md(from)} 起改用官方預報。`
-        :`氣象廳沒有發布${LOC[l].n}的氣溫預報，氣溫用模型估算；天氣與降雨機率約 ${md(from)} 起改用官方預報（靜岡縣）。`}</div>`;
-    }
+    const noDay=p.includes('d')&&jd?.max==null,noNight=p.includes('n')&&jn?.min==null;
+    if(!J[l])html+='<div class="wx-meta">氣象廳預報暫時抓不到，先顯示模型估算。</div>';
+    else if(!jd?.code&&D>=jpNow().date)html+=`<div class="wx-meta">氣象廳預報約 ${md(addDay(D,-7))} 起涵蓋這天，在那之前顯示模型估算。</div>`;
+    else if(noDay||noNight)html+=`<div class="wx-meta">${JCFG[l].st?`${JCFG[l].st!==JCFG[l].wt?`氣象廳的${LOC[l].n}氣溫預報只到隔天；`:''}沒有官方數字的部分用模型估算，有官方數字時會自動換上。`:`氣象廳沒有發布${LOC[l].n}的氣溫預報，氣溫用模型估算；天氣為靜岡縣東部的官方預報。`}</div>`;
     if(WX){
       const w=WX[LK.indexOf(l)].daily,i=w.time.indexOf(D),H=WX[LK.indexOf(l)].hourly;
       const hrs=[...(p.includes('d')?[6,9,12,15]:[]),...(p.includes('n')?[18,21]:[])].map(h=>{
         const k=H.time.indexOf(`${D}T${hh(h)}`);if(k<0)return'';
-        return `<div class="h">${h}時${ICON[WMO(H.weather_code[k])[1]]}<b>${Math.round(H.temperature_2m[k])}°</b><br>${H.precipitation_probability[k]??'-'}%</div>`;
+        return `<div class="h">${h}時${ICON[nightIc(WMO(H.weather_code[k])[1],h)]}<b>${Math.round(H.temperature_2m[k])}°</b><br>${H.precipitation_probability[k]??'-'}%</div>`;
       }).join('');
       if(i>=0)html+=`<div class="wx-meta">${p.includes('d')?`日出 ${w.sunrise[i].slice(11)} · `:''}日落 ${w.sunset[i].slice(11)}</div>`;
       if(hrs)html+=`<div class="hours">${hrs}</div><div class="wx-meta" style="font-size:13px">逐時為模型估算，僅供參考</div>`;
@@ -461,19 +472,25 @@ function renderWx(){
 
   if(WX)document.querySelectorAll('.fuji').forEach(el=>{
     const d=el.dataset.date,H=WX[LK.indexOf('kawa')].hourly;
-    const ks=[8,9,10,11,12,13,14,15,16].map(h=>H.time.indexOf(`${d}T${hh(h)}`)).filter(k=>k>=0);
-    if(!ks.length){el.innerHTML='<b>富士山能見度</b><div class="wx-meta">預報尚未涵蓋這天</div>';return;}
-    const cc=ks.reduce((s,k)=>s+H.cloud_cover[k],0)/ks.length,score=Math.max(0,100-cc);
-    const [lbl,col]=score>=65?['很有機會看到','#3a9a5b']:score>=35?['看運氣，早上機會較大','#e8862a']:['不太樂觀','#d23a2a'];
-    el.innerHTML=`<b>富士山能見度（估算）</b><div class="fuji-bar"><i style="width:${score}%;background:${col}"></i></div><div class="wx-meta">${lbl} · 白天平均雲量 ${Math.round(cc)}% · 模型估算</div>`;
+    const part=(n,hs)=>{
+      const ks=hs.map(h=>H.time.indexOf(`${d}T${hh(h)}`)).filter(k=>k>=0&&H.cloud_cover[k]!=null);
+      if(!ks.length)return '';
+      const cc=ks.reduce((s,k)=>s+H.cloud_cover[k],0)/ks.length,pop=Math.max(...ks.map(k=>H.precipitation_probability[k]??0));
+      // rain hides the mountain even when mean cloud cover looks moderate
+      const score=pop>=50?Math.min(100-cc,30):100-cc;
+      const [lbl,col]=score>=65?['機會較大','#3a9a5b']:score>=35?['看運氣','#e8862a']:['不太樂觀','#d23a2a'];
+      return `<div class="fuji-bar"><i style="width:${Math.max(score,3)}%;background:${col}"></i></div><div class="wx-meta">${n}：${lbl} · 平均雲量 ${Math.round(cc)}% · 最高降雨機率 ${pop}%</div>`;
+    };
+    const h=part('上午 8–11 時',[8,9,10,11])+part('下午 12–16 時',[12,13,14,15,16]);
+    el.innerHTML=`<b>富士山能見度（估算）</b>${h?h+'<div class="wx-meta" style="font-size:13px">由模型的雲量與降雨機率換算，不是官方預報</div>':'<div class="wx-meta">預報尚未涵蓋這天</div>'}`;
   });
   if(WX)document.querySelectorAll('.wx-inline').forEach(el=>{
     const k=idx(el.dataset.l,el.dataset.wx+':00');
     if(k<0){el.innerHTML='';return;}
     const H=WX[LK.indexOf(el.dataset.l)].hourly,[t,ic]=WMO(H.weather_code[k]);
-    el.innerHTML=`${ICON[ic]}${t} ${Math.round(H.temperature_2m[k])}°（體感 ${Math.round(H.apparent_temperature[k])}°）· 模型`;
+    el.innerHTML=`${ICON[nightIc(ic,+el.dataset.wx.slice(11,13))]}${t} ${Math.round(H.temperature_2m[k])}°（體感 ${Math.round(H.apparent_temperature[k])}°）· 模型`;
   });
-  document.querySelectorAll('.upd').forEach(e=>e.textContent=`更新於 ${now} · 每 30 分鐘自動更新`);
+  document.querySelectorAll('.upd').forEach(e=>{const is=Object.values(J).map(x=>x.issued).sort().pop();e.textContent=`${is?`氣象廳 ${md(is)} ${is.slice(11,16)} 發布 · `:''}網頁更新於 ${now}（日本時間）· 每 10 分鐘自動更新`});
 }
 
 const getJSON=u=>fetch(u).then(r=>{if(!r.ok)throw r.status;return r.json()});
@@ -485,7 +502,14 @@ async function loadWx(){
   const jobs=Object.entries(JCFG).map(([l,c])=>getJSON(`${JMA}forecast/data/forecast/${c.f}.json`).then(d=>J[l]=parseJMA(d,c)));
   const obs=fetch(JMA+'amedas/data/latest_time.txt').then(r=>r.text()).then(t=>{
     const s=t.trim().replace(/[-T:]/g,'').slice(0,14);
-    return getJSON(`${JMA}amedas/data/map/${s}.json`).then(d=>OBS={time:t.trim(),data:d});
+    return getJSON(`${JMA}amedas/data/map/${s}.json`).then(d=>OBS={time:t.trim(),data:d}).then(()=>
+      // station files hold 3 hours of 10-minute readings plus the day's low/high so far
+      Promise.allSettled(Object.entries(JCFG).map(([l,c])=>getJSON(`${JMA}amedas/data/point/${c.obs}/${s.slice(0,8)}_${hh(Math.floor(+s.slice(8,10)/3)*3).slice(0,2)}.json`).then(d=>{
+        const k=Object.keys(d).filter(k=>d[k].temp?.[0]!=null).sort().pop();
+        if(!k){delete PT[l];return;}
+        const v=d[k],mid=k.slice(8,12)==='0000';
+        PT[l]={date:`${k.slice(0,4)}-${k.slice(4,6)}-${k.slice(6,8)}`,time:`${k.slice(8,10)}:${k.slice(10,12)}`,temp:v.temp[0],min:mid?null:v.minTemp?.[0],max:mid?null:v.maxTemp?.[0]};
+      }))));
   });
   const res=await Promise.allSettled([getJSON(om).then(d=>WX=d),obs,...jobs]);
   if(res.every(r=>r.status==='rejected')){
@@ -494,7 +518,9 @@ async function loadWx(){
   renderWx();
 }
 loadWx();
-setInterval(()=>{loadWx();markNow()},30*60e3);
+setInterval(()=>{loadWx();markNow()},10*60e3);
+// phones pause timers in the background, so refresh when the page is opened again
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){loadWx();markNow()}});
 setInterval(markNow,60e3);
 
 // checklist
