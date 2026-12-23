@@ -329,7 +329,7 @@ days.innerHTML=DAYS.map((d,i)=>`
  </div>
 ${d.alt?`<div class="alt" data-date="${d.date}">
    
-   <div class="alt-in"><h3>${d.id==='day3'?'山上・山下氣溫差':'這趟的高度與氣溫'}</h3><p class="alt-lead">${d.id==='day3'?'你們搭的纜車會到天上山展望台，在富士山對面看富士山，不會登上富士山本身。':'河口湖比東京高約 835 公尺，從東京出發時就先把保暖衣物準備好。'}</p><div class="alt-body">讀取中…</div></div></div>`:''}
+   <div class="alt-in"><h3>${d.id==='day3'?'山上・山下氣溫差':'這趟的高度與氣溫'}</h3><p class="alt-lead">${d.id==='day3'?'纜車到對面的天上山展望台，不登富士山。':'河口湖比東京高約 835 公尺。'}</p><div class="alt-body">讀取中…</div></div></div>`:''}
   <ol class="tl">${d.items.map((it,j)=>`
    <li class="it${it[6]?' key':''}" data-d="${i}" data-j="${j}">
     <div class="t">${it[0]}${it[1]?`<small>–${it[1]}</small>`:''}</div><span class="dot">${TI[kind(it[2])]}</span>
@@ -504,9 +504,9 @@ function renderWx(){
       <g class="${day3?'on':''}">${day3?'<rect x="-2" y="190" width="152" height="24" rx="6" fill="#fff"/><rect x="270" y="190" width="92" height="24" rx="6" fill="#fff"/>':''}<text x="4" y="207"><tspan class="n">天上山展望台</tspan></text><text class="m" x="100" y="207">1,075 m</text><text x="356" y="207" text-anchor="end" font-size="13" font-weight="700">比湖畔低 1.3°</text></g>
       ${line(1075,172,207,268)}${line(860,197,237)}${line(471,226,267)}${line(25,244,297)}
       ${lab('河口湖','860',237,v('kawa'))}${lab('御殿場','471',267,v('gote'))}${lab('東京','25',297,v('tokyo'))}
-      <text class="m" x="4" y="320">氣溫是現在的測站實測${K?`（${md(K.date)} ${K.time}）`:''}；高度按比例繪製</text></svg>
-      <div class="alt-diff">${P&&K&&P.time===K.time?`<b>富士山頂比河口湖低 ${(K.temp-P.temp).toFixed(1)}°</b><br>這是同一時間的實測差距。`:''}天上山展望台沒有官方測站，也沒有官方預報；它比河口湖測站高 215 公尺，以每升高 100 公尺約降 0.6° 計算，大約低 1.3°，風大時體感更冷。${F!=null?`<br>${md(d)} 上午 9 時，氣象廳預報河口湖 ${F}°${day3?`，展望台換算約 ${Math.round(F-1.3)}°`:''}。`:''}${day3?'<br>請穿防風外套、戴手套和帽子，鞋底要防滑。':''}</div>
-      <div class="alt-src">富士山頂 12 月平年平均 -15.1°。清晨逆溫時，山上山下的差距可能縮小。</div>`;
+      <text class="m" x="4" y="320">氣象廳實測${K?` ${md(K.date)} ${K.time}`:''}，展望台為高度換算</text></svg>
+      ${P&&K&&P.time===K.time?`<div class="alt-diff"><b>富士山頂比河口湖低 ${(K.temp-P.temp).toFixed(1)}°</b></div>`:''}
+      ${F!=null&&d>=today?`<div class="alt-diff"><b>${md(d)} 上午 9 時預報：河口湖 ${F}°${day3?`，展望台約 ${Math.round(F-1.3)}°`:''}</b></div>`:''}`;
   });
 
   document.querySelectorAll('.fuji').forEach(el=>{
@@ -518,7 +518,7 @@ function renderWx(){
       return `<div class="fuji-bar"><i style="width:${sc}%;background:${col}"></i></div><div class="wx-meta">${n}：${lbl}（預報${[...new Set(w.map(zh))].join('、')}）</div>`;
     };
     const h=part('上午 6–12 時',['06','09'])+part('下午 12–18 時',['12','15']),jd=J.kawa?.[d];
-    el.innerHTML=`<b>看得到富士山嗎</b>${h||`<div class="wx-meta">${jd?.code?`整日預報${jText(jd.code)}${jd.popW!=null?`，降雨 ${jd.popW}%`:''}。`:''}</div>`}<div class="wx-meta" style="font-size:13px">依氣象廳天氣預報判讀。出發前可看<a href="https://www.youtube.com/watch?v=Sv9hcJ3k5h4" target="_blank" rel="noopener">纜車官方的富士山即時影像</a></div>`;
+    el.innerHTML=`<b>看得到富士山嗎</b>${h||`<div class="wx-meta">${jd?.code?`整日預報${jText(jd.code)}${jd.popW!=null?`，降雨 ${jd.popW}%`:''}。`:''}</div>`}<div class="wx-meta" style="font-size:13px"><a href="https://www.youtube.com/watch?v=Sv9hcJ3k5h4" target="_blank" rel="noopener">看富士山即時影像</a></div>`;
   });
   document.querySelectorAll('.wx-inline').forEach(el=>{
     const [D,H]=el.dataset.wx.split('T'),l=el.dataset.l,h=hh(Math.floor(+H/3)*3).slice(0,2),s=TS[l]?.slot[`${D}T${h}`];
