@@ -484,9 +484,6 @@ function renderWx(){
       return s?.wx?`<div class="h">${h}時${ICON[wIcon(s.wx,h)]}${own?`<b>${s.temp}°</b>`:`<b>${zh(s.wx)}</b>`}<br>風 ${s.wind?.replace(' ','–')}</div>`:'';
     }).join('');
     if(hrs)html+=`<div class="hours">${hrs}</div><div class="wx-meta" style="font-size:13px">氣象廳逐 3 小時預報，風速單位 m/s</div>`;
-    if(own&&(p.includes('d')&&max==null||p.includes('n')&&nmin==null))notes.push(`氣象廳的${LOC[l].n}氣溫預報要到前一天才發布，發布後會自動換上。`);
-    if(l==='kawa'&&max==null&&jd?.ref)notes.push(`同縣的甲府，這天官方預報最高 ${jd.ref.max}°、最低 ${jd.ref.min}°；河口湖地勢較高，通常更冷。`);
-    if(l==='gote')notes.push(`氣象廳沒有御殿場的氣溫預報，只有測站實測。${T?.max[D]!=null?`同縣山下的三島，這天預報最高 ${T.max[D]}°${T.min[D]!=null?`、最低 ${T.min[D]}°`:''}；御殿場海拔 471 公尺，通常更冷。`:jd?.ref?`同縣山下的靜岡市，這天預報最高 ${jd.ref.max}°、最低 ${jd.ref.min}°；御殿場海拔 471 公尺，通常更冷。`:''}`);
     const up=el.dataset.up,dn=el.dataset.dn;
     if(up||dn)notes.push(`${up?`日出約 ${up} · `:''}日落約 ${dn}`);
     el.innerHTML=html+notes.map(n=>`<div class="wx-meta" style="margin-top:6px">${n}</div>`).join('');
@@ -521,7 +518,7 @@ function renderWx(){
       return `<div class="fuji-bar"><i style="width:${sc}%;background:${col}"></i></div><div class="wx-meta">${n}：${lbl}（預報${[...new Set(w.map(zh))].join('、')}）</div>`;
     };
     const h=part('上午 6–12 時',['06','09'])+part('下午 12–18 時',['12','15']),jd=J.kawa?.[d];
-    el.innerHTML=`<b>看得到富士山嗎</b>${h||`<div class="wx-meta">${jd?.code?`整日預報${jText(jd.code)}${jd.popW!=null?`，降雨 ${jd.popW}%`:''}。`:''}上午、下午的分時預報在前一天公布，公布後會顯示在這裡。</div>`}<div class="wx-meta" style="font-size:13px">依氣象廳天氣預報判讀。出發前可看<a href="https://www.youtube.com/watch?v=Sv9hcJ3k5h4" target="_blank" rel="noopener">纜車官方的富士山即時影像</a></div>`;
+    el.innerHTML=`<b>看得到富士山嗎</b>${h||`<div class="wx-meta">${jd?.code?`整日預報${jText(jd.code)}${jd.popW!=null?`，降雨 ${jd.popW}%`:''}。`:''}</div>`}<div class="wx-meta" style="font-size:13px">依氣象廳天氣預報判讀。出發前可看<a href="https://www.youtube.com/watch?v=Sv9hcJ3k5h4" target="_blank" rel="noopener">纜車官方的富士山即時影像</a></div>`;
   });
   document.querySelectorAll('.wx-inline').forEach(el=>{
     const [D,H]=el.dataset.wx.split('T'),l=el.dataset.l,h=hh(Math.floor(+H/3)*3).slice(0,2),s=TS[l]?.slot[`${D}T${h}`];
