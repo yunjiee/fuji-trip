@@ -16,22 +16,23 @@
 --d1:light-dark(#c2405a,#ef8297);--d2:light-dark(#b85f10,#f0a052);--d3:light-dark(#2f7a48,#79c48c);--d4:light-dark(#6547b0,#ab93ea)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:120px;-webkit-text-size-adjust:100%}
+html{scroll-padding-top:80px;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans TC","PingFang TC",system-ui,sans-serif;overflow-x:clip}
 a{color:inherit}
 h1,h2,h3{font-family:"Shippori Mincho","Noto Serif TC",serif;line-height:1.1;margin:0}
 button{font:inherit;color:inherit}
 
 /* hero */
-.hero{position:relative;background:#17264a;color:#fff;overflow:hidden;height:clamp(400px,62vh,560px)}
+.hero{position:relative;background:#17264a;color:#fff;overflow:hidden;height:clamp(250px,34vh,300px)}
+@media(min-width:760px){.hero{height:clamp(400px,58vh,540px)}}
 .hero svg{position:absolute;inset:0;width:100%;height:100%;display:block}
-.hero-txt{position:relative;z-index:1;max-width:1100px;margin:0 auto;padding:calc(env(safe-area-inset-top,0px) + 30px) 20px 0}
-.hero h1{font-size:clamp(42px,11vw,76px);font-weight:800;letter-spacing:.02em}
-.hero p{margin:12px 0 0;font-size:17px;font-weight:500;color:#e6ebf7}
+.hero-txt{position:relative;z-index:1;max-width:1100px;margin:0 auto;padding:calc(env(safe-area-inset-top,0px) + 20px) 20px 0}
+.hero h1{font-size:clamp(36px,10vw,76px);font-weight:800;letter-spacing:.02em}
+.hero p{margin:8px 0 0;font-size:16px;font-weight:500;color:#e6ebf7}
 
 /* now panel */
-.now{max-width:1100px;margin:-56px auto 0;padding:0 16px;position:relative;z-index:2}
-.now-card{background:var(--card);border-radius:18px;box-shadow:0 12px 32px rgb(22 38 74/.18);padding:18px;display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
+.now{max-width:1100px;margin:-44px auto 0;padding:0 16px;position:relative;z-index:2}
+.now-card{background:var(--card);border-radius:18px;box-shadow:0 12px 32px rgb(22 38 74/.18);padding:16px;display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
 .now-k{font-size:13px;color:var(--mute)}
 .now-v{font-size:22px;font-weight:700;line-height:1.25}
 .now-s{font-size:14px;color:var(--mute)}
@@ -44,20 +45,21 @@ button{font:inherit;color:inherit}
 .cur svg{width:26px;height:26px;flex:none}
 
 /* tabs */
-.tabs{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line);margin-top:18px;padding-top:env(safe-area-inset-top,0px)}
-.tabs-in{max-width:1100px;margin:0 auto;display:flex;gap:6px;padding:8px 12px;overflow-x:auto;scrollbar-width:none}
-.tabs-in::-webkit-scrollbar{display:none}
-.tab{flex:none;border:0;background:transparent;border-radius:999px;padding:8px 14px;min-height:44px;cursor:pointer;font-size:15px;display:flex;align-items:center;gap:6px;color:var(--mute)}
+.tabs{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line);margin-top:10px;padding-top:env(safe-area-inset-top,0px)}
+.tabs-in{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:6px 12px}
+.tab{border:0;background:transparent;border-radius:12px;padding:4px 2px;min-height:50px;cursor:pointer;font-size:13px;line-height:1.35;color:var(--mute);-webkit-tap-highlight-color:transparent}
+.tab b,.tab span{display:block}
+.tab b{font-size:15px}
 .tab b{color:var(--ink)}
 .tab[aria-selected=true]{background:var(--c);color:var(--card)}
 .tab[aria-selected=true] b{color:var(--card)}
 .tab:focus-visible{outline:3px solid var(--shu);outline-offset:2px}
 
-main{max-width:1100px;margin:0 auto;padding:20px 16px 40px}
+main{max-width:1100px;margin:0 auto;padding:18px 16px 16px}
 .day{display:none}
 .day.on{display:block}
 .day-head{display:flex;flex-wrap:wrap;align-items:flex-end;gap:8px 16px;margin-bottom:14px}
-.day-head h2{font-size:clamp(28px,6vw,40px)}
+.day-head h2{font-size:clamp(25px,6vw,38px);line-height:1.25}
 .day-head .d{color:var(--c);font-weight:700;font-size:15px}
 .grid{display:grid;gap:18px;grid-template-columns:minmax(0,1fr)}
 @media(min-width:860px){.grid{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}.side{position:sticky;top:76px;align-self:start}}
@@ -83,7 +85,7 @@ main{max-width:1100px;margin:0 auto;padding:20px 16px 40px}
 .badge{display:inline-block;font-size:13px;font-weight:700;border-radius:4px;padding:1px 7px;margin-right:6px;background:var(--sakura);color:var(--ink)}
 
 /* altitude */
-.alt{margin-bottom:22px;border-radius:18px;overflow:hidden;color:#fff;position:relative;background:linear-gradient(#17264a,#43568f)}
+.alt{margin:18px 0 0;border-radius:18px;overflow:hidden;color:#fff;position:relative;background:linear-gradient(#17264a,#43568f)}
 .alt-in{position:relative;padding:20px 18px 18px}
 .alt h3{font-size:22px}
 .alt-lead{font-size:15px;margin:8px 0 0;max-width:32em;color:#e3e9f7}
@@ -104,6 +106,24 @@ main{max-width:1100px;margin:0 auto;padding:20px 16px 40px}
 .btn svg{width:15px;height:15px}
 .wx-inline{display:inline-flex;align-items:center;gap:4px;font-size:13px;color:var(--mute);margin-top:4px}
 .wx-inline:empty{display:none}
+.go{margin-top:10px;min-height:44px;padding:0 18px;border:0;border-radius:12px;background:light-dark(#17264a,#dfe6f7);color:light-dark(#fff,#16203a);font-weight:700;font-size:15px;cursor:pointer}
+.go[hidden]{display:none}
+.lk{border:0;background:none;padding:8px 0;margin:-8px 0;font-size:inherit;text-decoration:underline;cursor:pointer}
+.mp{float:right;display:grid;place-items:center;width:44px;height:44px;margin:-6px -6px 0 8px;border-radius:50%;color:var(--c);background:var(--bg)}
+.mp svg{width:20px;height:20px}
+.it:not(.key) .mp{margin-top:-8px;margin-right:9px}
+.it:not(.key) .note{display:inline;margin-left:8px}
+.it:not(.key) .ti{display:inline}
+.wxd{border-bottom:1px solid var(--line)}
+.wxd summary{gap:12px;padding:8px 0;min-height:56px}
+.wxd summary>svg{width:32px;height:32px;flex:none}
+.wxd summary::after{margin-left:2px;width:14px;text-align:center}
+.wxd.flat summary::after{content:""}
+.w-n{flex:1}.w-n b,.w-n small,.w-t b,.w-t small{display:block;line-height:1.35}
+.w-n b{font-size:16px}.w-n small,.w-t small{font-size:13px;color:var(--mute)}
+.w-t{text-align:right;white-space:nowrap}.w-t b{font-size:20px;font-variant-numeric:tabular-nums}
+.w-more{padding:0 0 12px;font-size:14px;color:var(--mute)}
+.w-more .hours{margin:0 0 8px}
 .wx-inline svg{width:18px;height:18px}
 
 /* side weather */
@@ -114,8 +134,8 @@ main{max-width:1100px;margin:0 auto;padding:20px 16px 40px}
 .wx-big{font-size:28px;font-weight:700;line-height:1.1}
 .wx-big span{font-size:18px;color:var(--mute);font-weight:500}
 .wx-meta{font-size:14px;color:var(--mute)}
-.wxbox{margin-bottom:22px;border-radius:18px}
-.wxgrid{display:grid;gap:12px 20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}
+.wxbox{margin-bottom:14px;border-radius:18px;padding:6px 16px 10px}
+.wxgrid{display:grid;gap:0 24px;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}
 .wx-loc{font-weight:700;font-size:16px;color:var(--c)}
 .stay{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:baseline}
 summary{display:flex;align-items:center;gap:10px;cursor:pointer;min-height:44px;list-style:none}
@@ -136,7 +156,9 @@ summary h3{margin:0!important}
 .pt-t{font-size:24px;font-weight:700;line-height:1.2}
 .pt+.wx-meta{margin-top:8px}
 .obs{margin-top:8px;border-radius:10px;padding:10px 12px;background:var(--bg)}
-.fuji{margin-top:14px;border-radius:10px;padding:10px 12px;background:var(--bg)}
+.fuji{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:48px;font-size:15px}
+.fuji[hidden]{display:none}
+.fuji a{padding:10px 0;white-space:nowrap}
 .fuji-bar{height:10px;border-radius:5px;background:var(--line);overflow:hidden;margin:6px 0}
 .fuji-bar i{display:block;height:100%;border-radius:5px}
 .hours{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;margin-top:12px;background:var(--bg);border-radius:10px;padding:8px 2px}
@@ -144,14 +166,14 @@ summary h3{margin:0!important}
 .h b{color:var(--ink)}
 .h svg{width:26px;height:26px;display:block;margin:2px auto}
 .h b{font-size:15px}
-.src{font-size:13px;color:var(--mute);margin-top:10px}
+.src{font-size:13px;color:var(--mute);margin-top:6px}
 .stay{margin-top:14px}
 details.box{padding:8px 16px}
 .stay .k{font-size:13px;color:var(--mute)}
 .stay .v{font-weight:700}
 
 /* info */
-.info{max-width:1100px;margin:0 auto;padding:16px 16px 4px;display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.info{max-width:1100px;margin:0 auto;padding:0 16px 24px;display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
 .chk{list-style:none;margin:0;padding:0}
 .chk li{border-bottom:1px solid var(--line)}
 .chk label{display:flex;gap:10px;align-items:center;min-height:44px;cursor:pointer;font-size:15px}
@@ -201,30 +223,13 @@ footer{text-align:center;color:var(--mute);font-size:13px;padding:20px 16px calc
       <div class="now-k" id="nextK">出發倒數</div>
       <div class="now-v" id="nextV">—</div>
       <div class="now-s" id="nextS"></div>
+      <button class="go" id="go" type="button"></button>
     </div>
     <div>
-      <div class="now-k">現在氣溫（實測）</div>
+      <div class="now-k">現在氣溫</div>
       <div class="cur-row" id="cur"><span class="now-s">讀取中…</span></div>
     </div>
   </div>
-</section>
-
-<section class="info">
-  <details class="box">
-    <summary><h3>行前清單</h3><span class="cnt" id="cnt"></span></summary>
-    <ul class="chk" id="chk"></ul>
-    <div class="src">勾選只存在你自己的手機上。</div>
-  </details>
-  <details class="box">
-    <summary><h3>旅途小提醒</h3><span class="cnt">5 則</span></summary>
-    <ul class="tips">
-      <li>河口湖 12 月平年值：平均最高 8.5°C、最低 -2.9°C（日本氣象廳 1991–2020），清晨常低於 0°C；纜車山頂又比湖畔冷一點、風更大，看 Day 3 的「山上・山下氣溫差」，帽子、手套、圍巾必備。</li>
-      <li>富士山清晨與上午最容易看清楚，午後常起雲；可看 Day 2、Day 3 天氣欄裡的「看得到富士山嗎」上午／下午判讀。</li>
-      <li>纜車、西湖根場、Outlet 的冬季營業時間可能調整，出發前一天再確認一次。</li>
-      <li>Day 4 早上兩國到成田約 1 小時 10 分，11:20 一定要出發，CX451 從第二航廈起飛。</li>
-      <li>包車司機聯絡方式、餐廳訂位截圖先存在手機裡，山區訊號偶爾不穩。</li>
-    </ul>
-  </details>
 </section>
 
 <nav class="tabs" aria-label="選擇日期">
@@ -232,6 +237,23 @@ footer{text-align:center;color:var(--mute);font-size:13px;padding:20px 16px calc
 </nav>
 
 <main id="days"></main>
+
+<section class="info">
+  <details class="box" id="prep">
+    <summary><h3>行前清單</h3><span class="cnt" id="cnt"></span></summary>
+    <ul class="chk" id="chk"></ul>
+    <div class="src">勾選只存在你自己的手機上。</div>
+  </details>
+  <details class="box">
+    <summary><h3>旅途小提醒</h3></summary>
+    <ul class="tips">
+      <li>河口湖清晨常低於 0°C，纜車山頂更冷、風更大。</li>
+      <li>富士山通常早上比較容易看清楚，午後常起雲。</li>
+      <li>Day 4 早上兩國到成田約 1 小時 10 分，11:20 一定要出發，CX451 從第二航廈起飛。</li>
+      <li>包車司機聯絡方式、餐廳訂位截圖先存在手機裡，山區訊號偶爾不穩。</li>
+    </ul>
+  </details>
+</section>
 
 <footer>
   天氣與氣溫全部來自<a href="https://www.jma.go.jp/bosai/forecast/" target="_blank" rel="noopener">日本氣象廳</a>：預報、測站實測與平年值。以當地實際狀況為準。
@@ -248,9 +270,9 @@ const DAYS=[
    ['16:50','','抵達成田機場','',q('成田國際機場'),'narita',1],
    ['18:00','','搭車前往市區','車程約 1.5 小時','https://www.google.com/maps/dir/?api=1&origin='+encodeURIComponent('成田國際機場')+'&destination='+encodeURIComponent('両国駅'),'narita'],
    ['19:30','','The moto hotel 辦理入住','',q('The moto hotel 両国'),'tokyo'],
-   ['20:00','','晚餐：TORASUZU 居酒屋','步行 10 分鐘 · 已訂位',q('TORASUZU 両国'),'tokyo',1,'已訂位']
+   ['20:00','','晚餐：TORASUZU 居酒屋','步行 10 分鐘',q('TORASUZU 両国'),'tokyo',1,'已訂位']
  ]},
- {id:'day2',c:'var(--d2)',date:'2026-12-25',wk:'五',title:'河口湖包車一日遊',alt:1,wx:[['kawa','dn','06:52','16:37']],stay:'Haostay 河口美術館',
+ {id:'day2',c:'var(--d2)',date:'2026-12-25',wk:'五',title:'河口湖包車一日遊',wx:[['kawa','dn','06:52','16:37']],stay:'Haostay 河口美術館',
   items:[
    ['07:40','','超商買早餐','','', 'tokyo'],
    ['08:00','','退房、包車出發','車程約 2 小時','','tokyo'],
@@ -258,12 +280,12 @@ const DAYS=[
    ['11:20','','出發午餐','車程約 10 分鐘','','kawa'],
    ['11:30','12:50','午餐：GYUKATSU YOSAKURA 富士山店','',q('牛カツ世桜 富士山店'),'kawa',1,'已訂位'],
    ['12:50','','出發前往根場','車程約 35–40 分鐘','','kawa'],
-   ['13:30','15:00','西湖いやしの里根場','茅草屋聚落 · 門票 500 日圓 · 12 月營業 9:30–16:30（最後入場 16:00）',q('西湖いやしの里根場'),'kawa',1],
+   ['13:30','15:00','西湖いやしの里根場','門票 500 日圓 · 16:30 關門',q('西湖いやしの里根場'),'kawa',1],
    ['15:00','','出發前往大石公園','車程約 20–25 分鐘','','kawa'],
-   ['15:25','16:30','大石公園','看湖面富士山、日落 · 12/25 日落約 16:37，16:30 離開會比日落早一點',q('大石公園 河口湖'),'kawa',1],
+   ['15:25','16:30','大石公園','湖面富士山 · 日落約 16:37，16:30 就要離開',q('大石公園 河口湖'),'kawa',1],
    ['16:30','','出發回住宿','車程約 20 分鐘','','kawa'],
    ['17:00','','check-in Haostay 河口美術館','包車結束',q('Haostay 河口美術館'),'kawa'],
-   ['17:30','','晚餐：ほうとう不動 河口湖北本店','步行 5 分鐘 · 各網站寫 19:00 或 20:00 打烊，麵售完會提早關，建議準時到並備現金',q('ほうとう不動 河口湖北本店'),'kawa',1]
+   ['17:30','','晚餐：ほうとう不動 河口湖北本店','步行 5 分鐘 · 麵售完會提早關，記得帶現金',q('ほうとう不動 河口湖北本店'),'kawa',1]
  ]},
  {id:'day3',c:'var(--d3)',date:'2026-12-26',wk:'六',title:'纜車、Outlet、東京鐵塔',alt:1,wx:[['kawa','d','06:52','16:38'],['gote','d','06:51','16:38'],['tokyo','n','','16:33']],stay:'Petit Grande Miyabi',
   items:[
@@ -271,12 +293,12 @@ const DAYS=[
    ['07:50','','退房、行李上車','包車開始','','kawa'],
    ['07:55','','出發前往纜車','車程約 20 分鐘','','kawa'],
    ['08:15','','抵達富士山纜車湖畔站','',q('富士山パノラマロープウェイ'),'kawa'],
-   ['08:30','09:40','搭纜車、山頂展望台','山頂展望台海拔 1,075 公尺 · 官網 12/23 顯示首班 8:30，時間會隨季節變動，當天早上請再看<a href="https://www.mtfujiropeway.jp/" target="_blank" rel="noopener">官網</a> · 來回大人 1,200 日圓 · 結冰、強風可能延後開始或停駛；絕景鞦韆平常 9:30 才開放',q('富士山パノラマロープウェイ 富士見台駅'),'kawa',1],
+   ['08:30','09:40','搭纜車、山頂展望台','來回 1,200 日圓 · 首班 8:30，當天早上再看<a href="https://www.mtfujiropeway.jp/" target="_blank" rel="noopener">官網</a> · 結冰或強風可能停駛 · <button class="lk" data-alt>山上多冷</button>',q('富士山パノラマロープウェイ 富士見台駅'),'kawa',1],
    ['09:50','','出發前往 Outlet','車程約 50–55 分鐘','','kawa'],
    ['10:45','14:25','御殿場 Premium Outlets','自由午餐 · 12/26（六）營業 10:00–20:00',q('御殿場プレミアム・アウトレット'),'gote',1],
    ['14:25','','集合','','', 'gote'],
    ['14:30','','出發返回東京','車程約 2 小時，預估 16:30–16:50 抵達','','gote'],
-   ['16:40','17:15','芝公園拍東京鐵塔點燈全景','最晚 17:30 離開 · 日落後每逢整點塔身會閃 2 分鐘白光，17:00 那次剛好看得到（特別點燈時可能取消）',q('芝公園 東京タワー'),'tokyo',1],
+   ['16:40','17:15','芝公園拍東京鐵塔點燈全景','最晚 17:30 離開 · 17:00 塔身會閃 2 分鐘白光（特別點燈日除外）',q('芝公園 東京タワー'),'tokyo',1],
    ['17:45','','Check-in Petit Grande Miyabi','放行李 · 包車結束',q('Petit Grande Miyabi'),'tokyo'],
    ['18:10','','出發晚餐','步行／搭車約 15–20 分鐘','','tokyo'],
    ['18:30','','晚餐：Wakana 火鍋','',q('Wakana しゃぶしゃぶ 東京'),'tokyo',1]
@@ -316,41 +338,38 @@ const kind=t=>/班機|抵達成田/.test(t)?'plane':/^出發|^搭車|包車出�
 const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 
 const tabs=document.getElementById('tabs'),days=document.getElementById('days');
-tabs.innerHTML=DAYS.map((d,i)=>`<button class="tab" role="tab" id="t-${d.id}" aria-controls="${d.id}" style="--c:${d.c}"><b>Day ${i+1}</b> ${d.date.slice(5).replace('-','/')}（${d.wk}）</button>`).join('');
+tabs.innerHTML=DAYS.map((d,i)=>`<button class="tab" role="tab" id="t-${d.id}" aria-controls="${d.id}" style="--c:${d.c}"><b>Day ${i+1}</b><span>${d.date.slice(5).replace('-','/')} ${d.wk}</span></button>`).join('');
 days.innerHTML=DAYS.map((d,i)=>`
 <section class="day" id="${d.id}" role="tabpanel" aria-labelledby="t-${d.id}" style="--c:${d.c}">
- <div class="day-head"><div><div class="d">Day ${i+1} · ${d.date.replace(/-/g,'/')}（${d.wk}）</div><h2>${d.title}</h2></div></div>
+ <div class="day-head"><h2>${d.title}</h2></div>
  <div class="box wxbox">
-  <h3>天氣預報</h3>
-  <div class="wxgrid">${d.wx.map(([l,p,up='',dn=''])=>`<div class="wxd" data-up="${up}" data-dn="${dn}" data-date="${d.date}" data-l="${l}" data-p="${p}"><div class="wx-meta">讀取中…</div></div>`).join('')}</div>
+  <div class="wxgrid">${d.wx.map(([l,p,up='',dn=''])=>`<details class="wxd" data-up="${up}" data-dn="${dn}" data-date="${d.date}" data-l="${l}" data-p="${p}"><summary>讀取中…</summary></details>`).join('')}</div>
   ${d.wx.some(w=>w[0]==='kawa')?`<div class="fuji" data-date="${d.date}"></div>`:''}
-  ${d.stay?`<div class="stay"><span class="k">今晚住宿</span> <span class="v">${d.stay}</span></div>`:''}
   <div class="src upd"></div>
  </div>
-${d.alt?`<div class="alt" data-date="${d.date}">
-   
-   <div class="alt-in"><h3>${d.id==='day3'?'山上・山下氣溫差':'這趟的高度與氣溫'}</h3><p class="alt-lead">${d.id==='day3'?'纜車到對面的天上山展望台，不登富士山。':'河口湖比東京高約 835 公尺。'}</p><div class="alt-body">讀取中…</div></div></div>`:''}
   <ol class="tl">${d.items.map((it,j)=>`
    <li class="it${it[6]?' key':''}" data-d="${i}" data-j="${j}">
     <div class="t">${it[0]}${it[1]?`<small>–${it[1]}</small>`:''}</div><span class="dot">${TI[kind(it[2])]}</span>
     <div class="body">
-     <div class="ti">${it[7]?`<span class="badge">${it[7]}</span>`:''}${it[2]}</div>
+     ${it[4]?`<a class="mp" href="${it[4]}" target="_blank" rel="noopener" aria-label="在地圖開啟：${it[2]}">${PIN}</a>`:''}<div class="ti">${it[7]?`<span class="badge">${it[7]}</span>`:''}${it[2]}</div>
      ${it[3]?`<div class="note">${it[3]}</div>`:''}
      ${it[6]&&/\d/.test(it[0])?`<div class="wx-inline" data-wx="${d.date}T${it[0].slice(0,2)}" data-l="${it[5]}"></div>`:''}
-     ${it[4]?`<div class="acts"><a class="btn" href="${it[4]}" target="_blank" rel="noopener">${PIN}地圖</a>${it[9]?`<a class="btn" href="${it[9]}" target="_blank" rel="noopener">${PIN}唐吉訶德 錦糸町</a>`:''}</div>`:''}
+     ${it[9]?`<div class="acts"><a class="btn" href="${it[9]}" target="_blank" rel="noopener">${PIN}唐吉訶德 錦糸町</a></div>`:''}
     </div>
    </li>`).join('')}
   </ol>
+  ${d.alt?`<div class="alt" data-date="${d.date}">
+   
+   <div class="alt-in"><h3>${d.id==='day3'?'山上・山下氣溫差':'這趟的高度與氣溫'}</h3><p class="alt-lead">${d.id==='day3'?'纜車到對面的天上山展望台，不登富士山。':'河口湖比東京高約 835 公尺。'}</p><div class="alt-body">讀取中…</div></div></div>`:''}
 </section>`).join('');
 
 const tabBtns=[...tabs.children],panels=[...days.children];
 function show(i,push){
   tabBtns.forEach((b,k)=>b.setAttribute('aria-selected',k===i));
   panels.forEach((p,k)=>p.classList.toggle('on',k===i));
-  tabBtns[i].scrollIntoView({block:'nearest',inline:'center'});
   if(push)history.replaceState(null,'','#'+DAYS[i].id);
 }
-tabBtns.forEach((b,i)=>b.addEventListener('click',()=>{show(i,true);document.querySelector('.tabs').scrollIntoView({behavior:'smooth'})}));
+tabBtns.forEach((b,i)=>b.addEventListener('click',()=>{show(i,true);const y=days.getBoundingClientRect().top+scrollY-tabs.parentElement.offsetHeight;if(scrollY>y)scrollTo(0,y)}));
 tabs.addEventListener('keydown',e=>{
   const i=tabBtns.findIndex(b=>b.getAttribute('aria-selected')==='true');
   if(e.key==='ArrowRight'){show((i+1)%4,true);tabBtns[(i+1)%4].focus()}
@@ -367,13 +386,15 @@ const toMin=t=>/^\d/.test(t)?+t.slice(0,2)*60+ +t.slice(3,5):0;
 function markNow(){
   const n=jpNow(),di=DAYS.findIndex(d=>d.date===n.date);
   document.querySelectorAll('.it').forEach(el=>el.classList.remove('past','nxt'));
+  const GO=document.getElementById('go');GO.hidden=true;
   const K=document.getElementById('nextK'),V=document.getElementById('nextV'),S=document.getElementById('nextS');
   if(n.date<DAYS[0].date){
     const diff=Math.round((Date.parse(DAYS[0].date)-Date.parse(n.date))/864e5);
-    K.textContent='出發倒數';V.textContent=`還有 ${diff} 天`;S.textContent='12/24（四）16:50 抵達成田機場';return -1;
+    K.textContent='出發倒數';V.textContent=`還有 ${diff} 天`;S.textContent='12/24（四）16:50 抵達成田機場';GO.hidden=false;GO.textContent='打開行前清單';return -1;
   }
   if(n.date>DAYS[3].date){K.textContent='旅程';V.textContent='已平安結束';S.textContent='謝謝一起旅行！';return -1;}
   let found=null;
+  GO.hidden=false;GO.textContent='看這一站';
   DAYS[di].items.forEach((it,j)=>{
     const el=document.querySelector(`.it[data-d="${di}"][data-j="${j}"]`);
     const end=it[1]?toMin(it[1]):toMin(it[0]);
@@ -381,11 +402,18 @@ function markNow(){
     else if(found===null){found=it;el.classList.add('nxt');}
   });
   K.textContent=`今天 Day ${di+1} · 下一站`;
-  if(found){V.textContent=`${found[0]}　${found[2]}`;S.textContent=found[3]||'';}
-  else{V.textContent='今天行程都完成了';S.textContent=di<3?`明天：${DAYS[di+1].title}`:'';}
+  if(found){V.textContent=`${found[0]}　${found[2]}`;S.textContent=(found[3]||'').replace(/<[^>]+>/g,'').split(' · ').slice(0,2).join(' · ');}
+  else{GO.hidden=true;V.textContent='今天行程都完成了';S.textContent=di<3?`明天：${DAYS[di+1].title}`:'';}
   return di;
 }
 
+const smooth=()=>matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth';
+document.getElementById('go').addEventListener('click',()=>{
+  const el=document.querySelector('.it.nxt');
+  if(el){show(+el.dataset.d,true);el.scrollIntoView({behavior:smooth(),block:'center'});return;}
+  const p=document.getElementById('prep');p.open=true;p.scrollIntoView({behavior:smooth(),block:'center'});
+});
+days.addEventListener('click',e=>{if(e.target.closest('[data-alt]'))document.querySelector('.alt').scrollIntoView({behavior:smooth(),block:'center'})});
 const startHash=DAYS.findIndex(d=>'#'+d.id===location.hash);
 const today=markNow();
 show(startHash>=0?startHash:today>=0?today:0,false);
@@ -445,10 +473,6 @@ const zh=w=>w.replace(/晴れ/g,'晴').replace(/くもり/g,'陰').replace(/ま�
 const wIcon=(w,h)=>nightIc(/雪|みぞれ/.test(w)?'snow':/雨/.test(w)?'rain':/霧/.test(w)?'fog':/晴/.test(w)?'sun':'cloud',h);
 const TAG={j:'<span class="tg j">氣象廳預報</span>',n:'<span class="tg m">氣象廳平年值</span>'};
 const hh=h=>String(h).padStart(2,'0')+':00';
-function row(icon,lbl,span,temp,meta){
-  return `<div class="pt">${ICON[icon]}<div><div class="pt-l">${lbl}<small>${span}</small></div><div class="pt-t">${temp}</div><div class="wx-meta">${meta}</div></div></div>`;
-}
-
 function renderWx(){
   const now=new Intl.DateTimeFormat('zh-TW',{timeZone:'Asia/Tokyo',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(new Date());
   const OB={kawa:'49251',gote:'50136',tokyo:'44132',peak:'50066'};
@@ -457,36 +481,38 @@ function renderWx(){
     return v==null?'':`<div class="cur${l==='peak'?' low':''}">${l==='peak'?'富士山頂':LOC[l].n}<b>${v.toFixed(1)}°</b></div>`;
   }).join('');
   const curEl=document.getElementById('cur');
-  if(chips)curEl.innerHTML=chips+`<div class="now-s">日本氣象廳測站 ${PT.kawa?.time||PT.tokyo?.time||OBS?.time.slice(11,16)||''}（日本時間）</div>`;
+  if(chips)curEl.innerHTML=chips+`<div class="now-s">日本氣象廳實測 ${PT.kawa?.time||PT.tokyo?.time||OBS?.time.slice(11,16)||''}（日本時間）</div>`;
   else if(DONE)curEl.innerHTML='<span class="now-s">實測氣溫暫時抓不到，稍後會自動重試。</span>';
 
   const today=jpNow().date;
   document.querySelectorAll('.wxd').forEach(el=>{
     const l=el.dataset.l,D=el.dataset.date,N=addDay(D,1),p=el.dataset.p,c=JCFG[l],T=TS[l],own=l!=='gote';
     const jd=J[l]?.[D],jn=J[l]?.[N],max=own?T?.max[D]??jd?.max:null,min=own?T?.min[D]??jd?.min:null,nmin=own?T?.min[N]??jn?.min:null;
-    let html=`<div class="wx-loc">${LOC[l].n}</div>`,notes=[];
-    if(D<today){el.innerHTML=html+'<div class="wx-meta">這天已經過了，不再顯示預報。</div>';return;}
-    const ob=PT[l];
-    if(ob&&ob.date===D&&D===today)html+=`<div class="obs"><div class="pt-l">現在實測<small>${ob.time}（日本時間）</small></div><div class="pt-t">${ob.temp.toFixed(1)}°</div><div class="wx-meta">${ob.min!=null&&ob.max!=null?`今天到目前：最低 ${ob.min.toFixed(1)}° · 最高 ${ob.max.toFixed(1)}°`:''}</div></div>`;
-    if(!J[l]&&!T){el.innerHTML=html+`<div class="wx-meta">${DONE?'氣象廳預報暫時抓不到，稍後會自動重試。':'讀取中…'}</div>`;return;}
-    const nml=c.nml;
-    if(p.includes('d')){
-      const temp=max!=null?`最高 ${max}°${min!=null?` <span>· 清晨最低 ${min}°</span>`:''}`:nml?`<span>平年</span> ${nml[1]}° <span>/ ${nml[2]}°</span>`:'—';
-      const sky=jd?.code?`${jText(jd.code)}${jd.popD!=null?` · 白天降雨 ${jd.popD}%`:jd.popW!=null?` · 整日降雨 ${jd.popW}%`:''}${jd.rel?` · 可信度 ${jd.rel}（A 最高）`:''}${jd.txt?`<br>原文：${esc(jd.txt)}`:''}<br>`:'';
-      html+=row(jd?.code?jIcon(jd.code):'cloud','白天',max!=null?'預報氣溫':`${nml?nml[0]:''}平均最高 / 最低`,temp,sky+(max!=null?TAG.j:`天氣 ${TAG.j} 氣溫 ${TAG.n}`));
+    const line=(ic,sub,temp,tag)=>`<summary>${ICON[ic]}<span class="w-n"><b>${LOC[l].n}</b><small>${sub}</small></span><span class="w-t"><b>${temp}</b><small>${tag}</small></span></summary>`;
+    if(D<today){el.innerHTML=line('cloud','這天已經過了','','');return;}
+    if(!J[l]&&!T){el.innerHTML=line('cloud',DONE?'預報暫時抓不到，稍後重試':'讀取中…','','');return;}
+    const day=p.includes('d'),ob=PT[l]&&PT[l].date===D&&D===today?PT[l]:null,nml=c.nml,s18=T?.slot[`${D}T18`];
+    const pop=day?jd?.popD??jd?.popW:jd?.popN??jd?.popW,sky=[day||!s18?.wx?(jd?.code?jText(jd.code):''):`傍晚${zh(s18.wx)}`,pop!=null?`降雨 ${pop}%`:''].filter(Boolean).join('，');
+    const icon=day?(jd?.code?jIcon(jd.code):'cloud'):s18?.wx?wIcon(s18.wx,20):jd?.code?({sun:'moon',part:'mpart'}[jIcon(jd.code)]||jIcon(jd.code)):'cloud';
+    let temp='—',tag='',more=[];
+    if(day){
+      if(max!=null){temp=`${max}°${min!=null?` / ${min}°`:''}`;tag=min!=null?'預報最高 / 最低':'預報最高';}
+      else if(nml){temp=`${nml[1]}° / ${nml[2]}°`;tag='往年平均，非預報';}
+      if(p.includes('n')&&nmin!=null)more.push(`隔天清晨預報最低 ${nmin}°`);
+    }else if(nmin!=null){temp=`${nmin}°`;tag='清晨預報最低';}
+    if(ob){
+      if(max!=null||!day&&nmin!=null)more.unshift(`${tag} ${temp}`);
+      if(ob.min!=null&&ob.max!=null)more.unshift(`今天到目前 ${ob.max.toFixed(1)}° / ${ob.min.toFixed(1)}°`);
+      temp=`${ob.temp.toFixed(1)}°`;tag=`實測 ${ob.time}`;
     }
-    if(p.includes('n')){
-      const s=T?.slot[`${D}T18`],temp=nmin!=null?`最低 ${nmin}° <span>· 隔天清晨</span>`:nml?`<span>平年</span> ${nml[2]}°`:'—';
-      html+=row(s?.wx?wIcon(s.wx,20):jd?.code?({sun:'moon',part:'mpart'}[jIcon(jd.code)]||jIcon(jd.code)):'cloud','晚上到清晨','',temp,`${s?.wx||jd?.popN!=null?[s?.wx&&`傍晚起${zh(s.wx)}`,jd?.popN!=null&&`晚上降雨 ${jd.popN}%`].filter(Boolean).join(' · ')+'<br>':''}${nmin!=null?TAG.j:TAG.n}`);
-    }
-    const hrs=[...(p.includes('d')?[6,9,12,15]:[]),...(p.includes('n')?[18,21]:[])].map(h=>{
+    const hrs=[...(day?[6,9,12,15]:[]),...(p.includes('n')?[18,21]:[])].map(h=>{
       const s=T?.slot[`${D}T${hh(h).slice(0,2)}`];
-      return s?.wx?`<div class="h">${h}時${ICON[wIcon(s.wx,h)]}${own?`<b>${s.temp}°</b>`:`<b>${zh(s.wx)}</b>`}<br>風 ${s.wind?.replace(' ','–')}</div>`:'';
+      return s?.wx?`<div class="h">${h}時${ICON[wIcon(s.wx,h)]}<b>${own?`${s.temp}°`:zh(s.wx)}</b></div>`:'';
     }).join('');
-    if(hrs)html+=`<div class="hours">${hrs}</div><div class="wx-meta" style="font-size:13px">氣象廳逐 3 小時預報，風速單位 m/s</div>`;
     const up=el.dataset.up,dn=el.dataset.dn;
-    if(up||dn)notes.push(`${up?`日出約 ${up} · `:''}日落約 ${dn}`);
-    el.innerHTML=html+notes.map(n=>`<div class="wx-meta" style="margin-top:6px">${n}</div>`).join('');
+    if(up||dn)more.push(`${up?`日出 ${up}，`:''}日落 ${dn}`);
+    el.innerHTML=line(icon,sky,temp,tag)+`<div class="w-more">${hrs?`<div class="hours">${hrs}</div>`:''}${more.map(m=>`<div>${m}</div>`).join('')}</div>`;
+    el.classList.toggle('flat',!hrs&&!more.length);
   });
 
   document.querySelectorAll('.alt').forEach(el=>{
@@ -511,20 +537,19 @@ function renderWx(){
 
   document.querySelectorAll('.fuji').forEach(el=>{
     const d=el.dataset.date,S=TS.kawa?.slot||{};
-    if(d<today){el.innerHTML='<b>富士山能見度</b><div class="wx-meta">這天已經過了。</div>';return;}
+    if(d<today){el.hidden=true;return;}
     const part=(n,hs)=>{
       const w=hs.map(h=>S[`${d}T${h}`]?.wx).filter(Boolean);if(!w.length)return '';
-      const a=w.join(''),[lbl,sc,col]=/雨|雪|みぞれ|霧/.test(a)?['不太樂觀',18,'#d23a2a']:w.every(x=>/晴/.test(x))?['機會較大',88,'#3a9a5b']:['看運氣',50,'#e8862a'];
-      return `<div class="fuji-bar"><i style="width:${sc}%;background:${col}"></i></div><div class="wx-meta">${n}：${lbl}（預報${[...new Set(w.map(zh))].join('、')}）</div>`;
+      return n+(/雨|雪|みぞれ|霧/.test(w.join(''))?'不太樂觀':w.every(x=>/晴/.test(x))?'機會較大':'看運氣');
     };
-    const h=part('上午 6–12 時',['06','09'])+part('下午 12–18 時',['12','15']),jd=J.kawa?.[d];
-    el.innerHTML=`<b>看得到富士山嗎</b>${h||`<div class="wx-meta">${jd?.code?`整日預報${jText(jd.code)}${jd.popW!=null?`，降雨 ${jd.popW}%`:''}。`:''}</div>`}<div class="wx-meta" style="font-size:13px"><a href="https://www.youtube.com/watch?v=Sv9hcJ3k5h4" target="_blank" rel="noopener">看富士山即時影像</a></div>`;
+    const jd=J.kawa?.[d],h=[part('上午',['06','09']),part('下午',['12','15'])].filter(Boolean).join('，')||(jd?.code?`整日${/雨|雪|霧/.test(jText(jd.code))?'不太樂觀':jIcon(jd.code)==='sun'?'機會較大':'看運氣'}`:'');
+    el.innerHTML=`<span><b>看富士山</b> ${h}</span><a href="https://www.youtube.com/watch?v=Sv9hcJ3k5h4" target="_blank" rel="noopener">即時影像</a>`;
   });
   document.querySelectorAll('.wx-inline').forEach(el=>{
     const [D,H]=el.dataset.wx.split('T'),l=el.dataset.l,h=hh(Math.floor(+H/3)*3).slice(0,2),s=TS[l]?.slot[`${D}T${h}`];
-    el.innerHTML=s?.wx&&D>=today?`${ICON[wIcon(s.wx,+H)]}${zh(s.wx)}${l==='gote'?'':` ${s.temp}°`}（氣象廳 ${+h} 時預報）`:'';
+    el.innerHTML=s?.wx&&D>=today?`${ICON[wIcon(s.wx,+H)]}預報${zh(s.wx)}${l==='gote'?'':` ${s.temp}°`}`:'';
   });
-  document.querySelectorAll('.upd').forEach(e=>{const is=[...Object.values(J),...Object.values(TS)].map(x=>x.issued).sort().pop();e.textContent=`${is?`氣象廳 ${md(is)} ${is.slice(11,16)} 發布 · `:''}網頁更新於 ${now}（日本時間）· 每 10 分鐘自動更新`});
+  document.querySelectorAll('.upd').forEach(e=>{const is=[...Object.values(J),...Object.values(TS)].map(x=>x.issued).sort().pop();e.textContent=`${is?`氣象廳 ${md(is)} ${is.slice(11,16)} 發布，`:''}${now} 更新（日本時間）`});
 }
 
 const getJSON=u=>fetch(u,{signal:AbortSignal.timeout?.(15000)}).then(r=>{if(!r.ok)throw r.status;return r.json()});
