@@ -387,6 +387,7 @@ function markNow(){
   const n=jpNow(),di=DAYS.findIndex(d=>d.date===n.date);
   document.querySelectorAll('.it').forEach(el=>el.classList.remove('past','nxt'));
   const GO=document.getElementById('go');GO.hidden=true;
+  document.getElementById('prep').hidden=n.date>=DAYS[1].date;
   const K=document.getElementById('nextK'),V=document.getElementById('nextV'),S=document.getElementById('nextS');
   if(n.date<DAYS[0].date){
     const diff=Math.round((Date.parse(DAYS[0].date)-Date.parse(n.date))/864e5);
@@ -476,11 +477,15 @@ const hh=h=>String(h).padStart(2,'0')+':00';
 function renderWx(){
   const now=new Intl.DateTimeFormat('zh-TW',{timeZone:'Asia/Tokyo',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(new Date());
   const OB={kawa:'49251',gote:'50136',tokyo:'44132',peak:'50066'};
-  const chips=Object.entries(OB).map(([l,c])=>{
+  // during the trip, only the places visited that day; before it, all four
+  const here={'2026-12-24':['tokyo'],'2026-12-25':['tokyo','kawa'],'2026-12-26':['kawa','gote','tokyo'],'2026-12-27':['tokyo']}[jpNow().date];
+  const chips=Object.entries(OB).filter(([l])=>!here||here.includes(l)).map(([l,c])=>{
     const v=PT[l]?.temp??OBS?.data?.[c]?.temp?.[0];
     return v==null?'':`<div class="cur${l==='peak'?' low':''}">${l==='peak'?'富士山頂':LOC[l].n}<b>${v.toFixed(1)}°</b></div>`;
   }).join('');
   const curEl=document.getElementById('cur');
+  curEl.style.gridTemplateColumns=`repeat(${here?here.length:4},1fr)`;
+  curEl.parentElement.hidden=jpNow().date>DAYS[3].date;
   if(chips)curEl.innerHTML=chips+`<div class="now-s">日本氣象廳實測 ${PT.kawa?.time||PT.tokyo?.time||OBS?.time.slice(11,16)||''}（日本時間）</div>`;
   else if(DONE)curEl.innerHTML='<span class="now-s">實測氣溫暫時抓不到，稍後會自動重試。</span>';
 
